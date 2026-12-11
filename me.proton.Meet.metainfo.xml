@@ -46,6 +46,9 @@
     </content_rating>
 
     <releases>
+        <release version="1.0.15" date="2026-12-04">
+            <description/>
+        </release>
         <release version="1.0.14" date="2026-10-12">
             <description/>
         </release>
