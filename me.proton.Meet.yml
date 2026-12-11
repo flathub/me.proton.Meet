@@ -5,7 +5,7 @@ sdk: org.freedesktop.Sdk
 base: org.electronjs.Electron2.BaseApp
 base-version: *runtime-version
 sdk-extensions:
-  - org.freedesktop.Sdk.Extension.node24
+  - org.freedesktop.Sdk.Extension.node26
 command: start-proton-meet
 
 finish-args:
@@ -26,8 +26,8 @@ modules:
       - install -Dm755 pnpm -t ${FLATPAK_DEST}/bin
     sources:
       - type: archive
-        url: https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-12.8.1.tgz
-        sha512: f1b0d9d2566509d8b6aef9c5ba5ec4620702ef329e5927bbeb2f09576a17a1b692f29f62f5de8f49fe8b80bb533347c8ed1f4e87878b09bbde5f2343326bd9fa
+        url: https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-12.25.1.tgz
+        sha512: 0dbd93e82b5234ef218c6e8521290e699d8f5bf3a9ca7a17713fa3584878e310e0481b7af2b81b8c621bce35d2289faf1f69a4a14c5a51909c2cbbac055a9e97
         only-arches: [x86_64]
         x-checker-data:
           type: json
@@ -35,8 +35,8 @@ modules:
           version-query: .packageManager | sub("^pnpm@"; "")
           url-query: '"https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-" + $version + ".tgz"'
       - type: archive
-        url: https://registry.npmjs.org/@pnpm/exe.linux-arm64/-/exe.linux-arm64-12.8.1.tgz
-        sha512: ab8b3d6bd5f63b737d69e505a285b6e28acdaf1beedb4fa3c9550547945a9cf0aa38a28f06b82cda2cb0324041c75697924cdd593e78fe67f3f017bcb0995613
+        url: https://registry.npmjs.org/@pnpm/exe.linux-arm64/-/exe.linux-arm64-12.25.1.tgz
+        sha512: e79362ebecde6e72f6cddbcaab6ded6421166ed3d230a790d4cc09030a83a92fd58c3fd9ea14f40652524c5bc729482b58e0719c7e74d624c8c9080b543f827f
         only-arches: [aarch64]
         x-checker-data:
           type: json
@@ -50,17 +50,17 @@ modules:
       arch:
         aarch64:
           env:
-            - ELECTRON_ARCH=arm64 
+            - ELECTRON_ARCH=arm64
         x86_64:
           env:
             - ELECTRON_ARCH=x64
-      prepend-path: /usr/lib/sdk/node24/bin
+      prepend-path: /usr/lib/sdk/node26/bin
       env:
         HOME: /run/build/proton-meet
         CI: 'true'
         XDG_CACHE_HOME: /run/build/proton-meet/flatpak-node/cache
         FLATPAK_ELECTRON_ZIP_DIR: /run/build/proton-meet/flatpak-node/cache/electron
-        npm_config_nodedir: /usr/lib/sdk/node24
+        npm_config_nodedir: /usr/lib/sdk/node26
         SWC_NATIVE_BINDING_CACHE: /tmp/swc
         NODE_ENV: production
         RELEASE: production
@@ -91,8 +91,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/ProtonMail/WebClients.git
-        tag: proton-meet-desktop@1.0.14
-        commit: 67df27ca29583d36705954418392d608fea1b5fb
+        tag: proton-meet-desktop@1.0.15
+        commit: 658d69b2b65e4b95dd4cb39e8a88c729869ebb24
         x-checker-data:
           type: git
           tag-pattern: ^proton-meet-desktop@([\d.]+)$

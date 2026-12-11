@@ -1,14 +1,16 @@
 diff --git a/pnpm-workspace.yaml b/pnpm-workspace.yaml
-index 52d5a52..336c725 100644
+index ed4d3b4..13e2684 100644
 --- a/pnpm-workspace.yaml
 +++ b/pnpm-workspace.yaml
-@@ -22,14 +22,6 @@ autoInstallPeers: false
+@@ -292,15 +292,6 @@ hoistPattern:
+ # exception for it. Yarn accepted every git dependency (approvedGitRepositories: '**').
  blockExoticSubdeps: false
  
 -minimumReleaseAge: 4320
 -minimumReleaseAgeExclude:
 -    - '@proton/*'
 -    - '@proton-meet/*'
+-    - '@proton-docs/*'
 -    - '@protontech/*'
 -    - '@openpgp/*'
 -    - '@tpe/*'
